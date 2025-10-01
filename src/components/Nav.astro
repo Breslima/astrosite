@@ -1,0 +1,20 @@
+---
+import NavToggle from './NavToggle.tsx';
+---
+
+<nav class="bg-blue-400 text-white shadow-md">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+    <h1 class="text-xl font-bold">My Charity</h1>
+
+    <!-- Desktop nav -->
+    <ul class="hidden md:flex gap-6 font-medium">
+      <li><a href="/" class="hover:text-blue-100">Home</a></li>
+      <li><a href="/about" class="hover:text-blue-100">About</a></li>
+      <li><a href="/charities" class="hover:text-blue-100">Charities</a></li>
+      <li><a href="/contact" class="hover:text-blue-100">Contact</a></li>
+    </ul>
+
+    <!-- Mobile nav toggle -->
+    <NavToggle client:load />
+  </div>
+</nav>

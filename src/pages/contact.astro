@@ -1,0 +1,27 @@
+---
+import { getEntryBySlug } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+const entry = await getEntryBySlug('pages', 'contact');
+const { Content } = await entry.render();
+---
+
+<Layout title={entry.data.title} description={entry.data.description}>
+  <Fragment slot="header">
+    <Nav />
+  </Fragment>
+
+  <h1 class="text-3xl font-bold mb-4">{entry.data.title}</h1>
+  <p class="mb-6 text-gray-700">{entry.data.description}</p>
+
+  <div class="prose lg:prose-xl">
+    <Content />
+  </div>
+    <Fragment slot="footer">
+    <Footer />
+  </Fragment>
+</Layout>
+
+</Layout>

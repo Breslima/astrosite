@@ -1,16 +1,28 @@
 ---
+import { getEntryBySlug } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
 
+const entry = await getEntryBySlug('pages', 'index');
+const { Content } = await entry.render();
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title={entry.data.title} description={entry.data.description}>
+  <Fragment slot="header">
+    <Nav />
+  </Fragment>
+
+  <h1 class="text-3xl font-bold mb-4">{entry.data.title}</h1>
+  <p class="mb-6 text-gray-700">{entry.data.description}</p>
+
+  <div class="prose lg:prose-xl">
+    <Content />
+  </div>
+
+    <Fragment slot="footer">
+    <Footer />
+  </Fragment>
+ </Layout>
+
+
